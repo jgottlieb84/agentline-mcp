@@ -3,13 +3,13 @@
   "name": "io.github.jgottlieb84/agentline-mcp",
   "title": "Agentline",
   "description": "Phone numbers, SMS, 2FA capture, voice calls, and email for AI agents.",
-  "version": "0.1.1",
+  "version": "0.3.0",
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "agentline-mcp",
-      "version": "0.1.1",
+      "version": "0.3.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
