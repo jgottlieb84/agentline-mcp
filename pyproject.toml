@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agentline-mcp"
-version = "0.3.0"
+version = "0.4.0"
 description = "MCP server for Agentline — give your AI agent a phone number, email, SMS, and voice calls."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -38,8 +38,8 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = [
-    "mcp>=1.2,<2",
-    "agentline>=0.3.0",
+    "mcp>=2.4,<3",
+    "agentline @ git+https://github.com/jgottlieb84/agentline-python",
 ]
 
 [project.scripts]
@@ -50,6 +50,9 @@ Homepage = "https://www.agentline.co"
 Documentation = "https://www.agentline.co/docs"
 Repository = "https://github.com/jgottlieb84/agentline-mcp"
 Issues = "https://github.com/jgottlieb84/agentline-mcp/issues"
+
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["agentline_mcp"]

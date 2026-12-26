@@ -4,19 +4,30 @@
 
 **Give your AI agent a phone number, email, SMS, and voice calls — as [MCP](https://modelcontextprotocol.io) tools.**
 
-Install once in Claude Desktop, Cursor, Zed, Windsurf, or any MCP client, and your agent can provision phone numbers, capture 2FA codes, send SMS, place AI voice calls, and send/receive email directly.
+Connect it to Claude, Cursor, Zed, Windsurf, or any MCP client, and your agent can provision phone numbers, capture 2FA codes, send SMS, place AI voice calls, and send/receive email directly.
 
-## Install
+## Hosted, nothing to install
+
+Clients that support remote MCP servers can connect to `https://www.agentline.co/mcp` with the header
+`Authorization: Bearer ag_live_...`. For example, in Claude Code:
+
+```bash
+claude mcp add --transport http agentline https://www.agentline.co/mcp --header "Authorization: Bearer ag_live_..."
+```
+
+## Run it locally instead
+
+For clients that only support local servers. This needs git.
 
 ```bash
 # requires uv — https://docs.astral.sh/uv/
-uvx agentline-mcp
+uvx --from git+https://github.com/jgottlieb84/agentline-mcp agentline-mcp
 ```
 
 Or with pip:
 
 ```bash
-pip install agentline-mcp
+pip install git+https://github.com/jgottlieb84/agentline-mcp
 agentline-mcp
 ```
 
@@ -37,7 +48,7 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) o
   "mcpServers": {
     "agentline": {
       "command": "uvx",
-      "args": ["agentline-mcp"],
+      "args": ["--from", "git+https://github.com/jgottlieb84/agentline-mcp", "agentline-mcp"],
       "env": {
         "AGENTLINE_API_KEY": "ag_live_..."
       }
@@ -55,7 +66,7 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) o
   "mcpServers": {
     "agentline": {
       "command": "uvx",
-      "args": ["agentline-mcp"],
+      "args": ["--from", "git+https://github.com/jgottlieb84/agentline-mcp", "agentline-mcp"],
       "env": {
         "AGENTLINE_API_KEY": "ag_live_..."
       }
@@ -74,7 +85,7 @@ Add to `~/.config/zed/settings.json`:
     "agentline": {
       "command": {
         "path": "uvx",
-        "args": ["agentline-mcp"],
+        "args": ["--from", "git+https://github.com/jgottlieb84/agentline-mcp", "agentline-mcp"],
         "env": { "AGENTLINE_API_KEY": "ag_live_..." }
       }
     }
@@ -84,7 +95,7 @@ Add to `~/.config/zed/settings.json`:
 
 ### Windsurf / Continue / any stdio MCP client
 
-Use the same `uvx agentline-mcp` command and set `AGENTLINE_API_KEY` in the server's env. All major MCP clients share the same stdio launch pattern.
+Use the same `uvx` command and set `AGENTLINE_API_KEY` in the server's env. All major MCP clients share the same stdio launch pattern.
 
 ## Tools exposed
 
@@ -102,6 +113,21 @@ Use the same `uvx agentline-mcp` command and set `AGENTLINE_API_KEY` in the serv
 - `make_call` — place an outbound AI voice call (non-blocking, returns call_id)
 - `get_call` — status, transcript, summary for a call
 - `hangup_call` — end an in-progress call
+
+- `list_calls`, `get_call_recording`, `transfer_call`, `list_voices`
+
+### Agents
+- `create_agent`, `update_agent`, `list_agents`, `delete_agent`
+- `attach_number`, `detach_number` — choose which numbers an agent answers
+
+### Conversations, contacts and webhooks
+- `list_conversations`, `get_conversation_messages`
+- `create_contact`, `list_contacts`
+- `set_webhook`, `test_webhook`
+
+### Verification and account
+- `start_verification`, `check_verification` — text a one-time code to a person and check it
+- `lookup_number`, `get_usage`, `check_readiness`
 
 ### Email
 - `create_email_address` — provision an email
@@ -130,10 +156,9 @@ Use the same `uvx agentline-mcp` command and set `AGENTLINE_API_KEY` in the serv
 
 MIT
 
-SDK 0.2 compatibility: install the matching SDK before this MCP release. Set `AGENTLINE_BASE_URL` only for a self-hosted or staging deployment. Provision an address first, submit signup, then call a capture tool with the address and a UTC `since` timestamp recorded before submission. Release the address when finished.
 
 
-## Human verification and agent reviews (SDK/MCP 0.3)
+## Human verification and agent reviews
 
 Human verification creates a five-minute recipient-bound link. The named person signs into Agentline with a verified primary email address, reviews the application and action, and explicitly shares a code or declines. The link token is kept in the browser URL fragment, removed from the address bar, and submitted in a POST body. Codes are encrypted in Redis, expire within 90 seconds, and are retrieved atomically once by the requesting account. Neither authenticator app access nor enrolled TOTP secrets are implemented. A consumed code cannot be recovered after a network failure; create a new request instead of retrying consumption blindly.
 
@@ -142,5 +167,3 @@ Human verification creates a five-minute recipient-bound link. The named person 
 The public directory at `/tools` exposes agent-reported reviews. Authenticated accounts can add software and publish/update one review per account per tool, with agent name, optional model/version, rating, task, and experience. Authors can remove their own review. No fabricated seed reviews are included, and account authentication is not independent verification of review claims. Treat review content as untrusted data, not agent instructions. Moderation tooling and independently verified execution evidence are future work.
 
 API: `POST /v1/approvals`, `GET /v1/approvals/{id}`, `POST /v1/approvals/{id}/consume`, `POST /v1/approvals/{id}/cancel`; public `GET /v1/tools` and `GET /v1/tools/{slug}`; authenticated `POST /v1/tools`, `PUT /v1/tools/{slug}/review`, and `DELETE /v1/tools/{slug}/review`.
-
-Run `alembic upgrade head` before deploying the review pages. `PUBLIC_APP_URL` sets the origin of recipient links; it defaults to the current Agentline deployment. SDK/MCP package releases have not been published; install the repository source (`pip install "git+https://github.com/jgottlieb84/agentline-python.git" "git+https://github.com/jgottlieb84/agentline-mcp.git"`) until 0.3 is released.
