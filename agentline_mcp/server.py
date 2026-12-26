@@ -4,7 +4,7 @@ Transport: stdio (standard for Claude Desktop, Cursor, Zed, Windsurf, Continue).
 
 Config:
   AGENTLINE_API_KEY  required, starts with ag_live_ or ag_test_
-  AGENTLINE_BASE_URL optional, defaults to https://api.agentline.dev
+  AGENTLINE_BASE_URL optional, defaults to https://www.agentline.co
 
 Run:
   agentline-mcp              # installed script

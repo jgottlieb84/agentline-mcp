@@ -23,7 +23,7 @@
         },
         {
           "name": "AGENTLINE_BASE_URL",
-          "description": "Override the Agentline API base URL. Defaults to https://api.agentline.dev. Only needed for self-hosted or staging deployments.",
+          "description": "Override the Agentline API base URL. Defaults to https://www.agentline.co. Only needed for self-hosted or staging deployments.",
           "isRequired": false,
           "isSecret": false
         }
