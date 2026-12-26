@@ -3,13 +3,13 @@
   "name": "io.github.jgottlieb84/agentline-mcp",
   "title": "Agentline",
   "description": "Phone numbers, SMS, 2FA capture, voice calls, and email for AI agents.",
-  "version": "0.1.1",
+  "version": "0.3.0",
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "agentline-mcp",
-      "version": "0.1.1",
+      "version": "0.3.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
@@ -23,7 +23,7 @@
         },
         {
           "name": "AGENTLINE_BASE_URL",
-          "description": "Override the Agentline API base URL. Defaults to https://api.agentline.dev. Only needed for self-hosted or staging deployments.",
+          "description": "Override the Agentline API base URL. Defaults to https://www.agentline.co. Only needed for self-hosted or staging deployments.",
           "isRequired": false,
           "isSecret": false
         }

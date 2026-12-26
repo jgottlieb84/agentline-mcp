@@ -124,13 +124,13 @@ Use the same `uvx agentline-mcp` command and set `AGENTLINE_API_KEY` in the serv
 | Var | Required | Default | Notes |
 |---|---|---|---|
 | `AGENTLINE_API_KEY` | yes | — | Starts with `ag_live_` or `ag_test_` |
-| `AGENTLINE_BASE_URL` | no | `https://api.agentline.dev` | Override for self-hosted / staging |
+| `AGENTLINE_BASE_URL` | no | `https://www.agentline.co` | Override for self-hosted / staging |
 
 ## License
 
 MIT
 
-SDK 0.2 compatibility: install the matching SDK before this MCP release. Set `AGENTLINE_BASE_URL` to your Vercel project origin. Provision an address first, submit signup, then call a capture tool with the address and a UTC `since` timestamp recorded before submission. Release the address when finished.
+SDK 0.2 compatibility: install the matching SDK before this MCP release. Set `AGENTLINE_BASE_URL` only for a self-hosted or staging deployment. Provision an address first, submit signup, then call a capture tool with the address and a UTC `since` timestamp recorded before submission. Release the address when finished.
 
 
 ## Human verification and agent reviews (SDK/MCP 0.3)
